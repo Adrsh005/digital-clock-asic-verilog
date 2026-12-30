@@ -1,0 +1,7 @@
+read_verilog rtl/tick_gen.v rtl/seconds_counter.v rtl/minutes_counter.v rtl/hours_counter.v rtl/display_ctrl.v rtl/digital_clock_top.v
+hierarchy -check -top digital_clock_top
+synth -top digital_clock_top
+check -assert
+stat
+write_verilog -noattr build/digital_clock_netlist.v
+write_json build/digital_clock_netlist.json
